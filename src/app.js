@@ -5,6 +5,9 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Import routes
+const eventRoutes = require('./routes/eventRoutes');
+
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -15,21 +18,8 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-// API endpoint for events (placeholder)
-app.get('/api/events', (req, res) => {
-    res.json({
-        message: 'Events API endpoint',
-        events: []
-    });
-});
-
-// API endpoint for creating events
-app.post('/api/events', (req, res) => {
-    res.json({
-        message: 'Event created successfully',
-        event: req.body
-    });
-});
+// API routes
+app.use('/api', eventRoutes);
 
 // Start server
 app.listen(PORT, () => {
